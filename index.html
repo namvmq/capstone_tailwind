@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Base</title>
+    <!-- GG FONT -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Outfit:wght@100..900&display=swap" rel="stylesheet" />
+    <!-- FONT AWESOME -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+      integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <!-- CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- TAILWIND CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+
+      .font-primary {
+        font-family: "Outfit", sans-serif;
+      }
+
+      .color-primary {
+        color: #4e6bff;
+      }
+
+      .color-primary-hover:hover {
+        color: #4e6bff;
+      }
+
+      .color-secondary {
+        color: #79808a;
+        line-height: 1.5rem; /* tương đương leading-6 */
+      }
+
+      .color-third {
+        color: #181c31;
+      }
+
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding-left: 2rem; /* px-8 */
+        padding-right: 2rem;
+        padding-top: 0.75rem; /* py-3 */
+        padding-bottom: 0.75rem;
+        border-radius: 9999px; /* rounded-full */
+        transition-property: all;
+        transition-duration: 300ms;
+        background-color: #4e6bff;
+        color: #fff;
+        font-weight: 500; /* font-medium */
+      }
+
+      .btn-primary:hover {
+        background-color: #f36a8d;
+      }
+
+      .btn-pricing {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding-left: 2rem;
+        padding-right: 2rem;
+        padding-top: 0.75rem;
+        padding-bottom: 0.75rem;
+        width: auto;
+        margin-left: auto;
+        margin-right: auto;
+        border-radius: 9999px;
+        transition-property: all;
+        transition-duration: 300ms;
+        background-color: #f36a8d;
+        color: #fff;
+        font-weight: 500;
+      }
+
+      .btn-pricing:hover {
+        background-color: #4e6bff;
+      }
+
+      .btn-subpricing {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding-left: 2rem;
+        padding-right: 2rem;
+        padding-top: 0.75rem;
+        padding-bottom: 0.75rem;
+        width: auto;
+        margin-left: auto;
+        margin-right: auto;
+        border-radius: 9999px;
+        transition-property: all;
+        transition-duration: 300ms;
+        background-color: #4e6bff;
+        color: #fff;
+        font-weight: 500;
+      }
+
+      .btn-subpricing:hover {
+        background-color: #f36a8d;
+      }
+
+      .swiper-button-prev::after,
+      .swiper-button-next::after {
+        font-size: 16px !important; /* chỉnh kích thước nhỏ lại (mặc định là 20px hoặc hơn) */
+      }
+    </style>
+  </head>
+  <body class="font-['inter'] color-secondary text-base leading-6">
+    <!-- HEADER -->
+    <header class="bg-white border-b border-gray-200 fixed w-full z-9999">
+      <!-- Responsive div -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Container -->
+        <div class="flex items-center justify-between h-20">
+          <!-- Logo -->
+          <div class="w-full md:w-1/4">
+            <a href="#">
+              <img src="https://base-tailwind.preview.uideck.com/images/logo-light.svg" alt="Logo light" />
+            </a>
+          </div>
+          <!-- Navbar (ẩn ở mobile, hiện ở md+) -->
+          <div class="hidden md:flex md:w-3/4 items-center justify-between">
+            <nav>
+              <ul class="flex gap-10">
+                <li>
+                  <a class="color-primary" href="#">Home</a>
+                </li>
+                <li>
+                  <a class="color-primary-hover" href="#">Features</a>
+                </li>
+                <!-- Dropdown group -->
+                <li class="relative group">
+                  <a class="color-primary-hover" href="#"
+                    >Pages
+                    <i class="fa-solid fa-chevron-down text-sm"></i>
+                  </a>
+                  <!-- Dropdown nav -->
+                  <ul class="absolute mt-3 w-60 bg-white rounded-lg shadow-lg transition-all duration-200 opacity-0 invisible group-hover:opacity-100 group-hover:visible">
+                    <li>
+                      <a class="block px-4 py-2 color-primary-hover" href="#">Blog Grid</a>
+                    </li>
+                    <li>
+                      <a class="block px-4 py-2 color-primary-hover" href="#">Blog Single</a>
+                    </li>
+                    <li>
+                      <a class="block px-4 py-2 color-primary-hover" href="#">Sign In</a>
+                    </li>
+                    <li>
+                      <a class="block px-4 py-2 color-primary-hover" href="#">Sign Up</a>
+                    </li>
+                    <li>
+                      <a class="block px-4 py-2 color-primary-hover" href="#">404</a>
+                    </li>
+                  </ul>
+                </li>
+                <li>
+                  <a class="color-primary-hover" href="#">Support</a>
+                </li>
+              </ul>
+            </nav>
+            <!-- Action button -->
+            <div class="flex items-center gap-6">
+              <i class="fa-solid fa-lightbulb color-primary-hover text-xl cursor-pointer"></i>
+              <a class="color-primary-hover" href="#">Sign In</a>
+              <a class="btn-primary" href="#">Sign Up</a>
+            </div>
+          </div>
+          <!-- Nút menu mobile -->
+          <div class="block md:hidden">
+            <i class="fa-solid fa-lightbulb color-primary-hover text-xl cursor-pointer"></i>
+          </div>
+          <button class="block md:hidden text-2xl ml-4">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN -->
+    <main>
+      <!-- HERO SECTION -->
+      <section class="relative">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col md:flex-row items-center min-h-[80vh] pt-24">
+          <!-- Left Content -->
+          <div class="w-full md:w-1/2 space-y-6">
+            <h1 class="text-5xl leading-[60px] font-primary font-bold color-third mb-6">We specialize in UI/UX, Web Development, Digital Marketing.</h1>
+            <p class="color-secondary">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque fringilla magna mauris. Nulla fermentum viverra sem eu rhoncus consequat varius nisi quis.</p>
+            <div class="flex flex-col-reverse sm:flex-row items-start gap-4 mt-8">
+              <!-- Button -->
+              <a href="#" class="btn-primary text-sm px-6 py-2 sm:text-base sm:px-8 sm:py-3"> Get Started Now </a>
+
+              <!-- Call us -->
+              <div class="text-left">
+                <p class="font-semibold text-lg sm:text-xl color-third">Call us (0123) 456 – 789</p>
+                <p class="color-secondary text-sm sm:text-base">For any question or concern</p>
+              </div>
+            </div>
+          </div>
+          <!-- Right Content -->
+          <div class="hidden md:flex w-full md:w-1/2 relative mt-10 md:mt-0 justify-center">
+            <div class="absolute">
+              <img src="https://base-tailwind.preview.uideck.com/images/shape-04.svg" alt="Hero" />
+            </div>
+            <img src="https://base-tailwind.preview.uideck.com/images/hero.png" alt="Hero" class="relative z-10" />
+          </div>
+        </div>
+      </section>
+
+      <!-- FEATURES SECTION -->
+      <section class="relative">
+        <!-- Responsive div -->
+        <div>
+          <!-- Container div -->
+          <div class="max-w-7xl mx-auto px-4 py-2 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Feature 1 -->
+            <div class="flex items-start gap-4">
+              <div class="w-21 h-21 flex shrink-0 items-center justify-center rounded-full bg-[#f36a8d] text-white text-3xl">
+                <i class="fa-solid fa-user"></i>
+              </div>
+              <div>
+                <h3 class="text-2xl font-semibold font-primary color-third mb-[10px]">24/7 Support</h3>
+                <p class="color-secondary text-[16px]">Lorem ipsum dolor sit amet conse adipiscing elit.</p>
+              </div>
+            </div>
+
+            <!-- Feature 2 -->
+            <div class="flex items-start gap-4">
+              <div class="w-21 h-21 flex shrink-0 items-center justify-center rounded-full bg-[#20ca66] text-white text-3xl">
+                <i class="fa-solid fa-earth-americas"></i>
+              </div>
+              <div>
+                <h3 class="text-2xl font-semibold font-primary color-third mb-[10px]">Take Ownership</h3>
+                <p class="color-secondary text-[16px]">Lorem ipsum dolor sit amet conse adipiscing elit.</p>
+              </div>
+            </div>
+
+            <!-- Feature 3 -->
+            <div class="flex items-start gap-4">
+              <div class="w-21 h-21 flex shrink-0 items-center justify-center rounded-full bg-[#fa9161] text-white text-3xl">
+                <i class="fa-solid fa-people-group"></i>
+              </div>
+              <div>
+                <h3 class="text-2xl font-semibold font-primary color-third mb-[10px]">Team Work</h3>
+                <p class="color-secondary text-[16px]">Lorem ipsum dolor sit amet conse adipiscing elit.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT SECTION -->
+      <section class="relative">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col md:flex-row items-center min-h-[60vh] py-24 gap-30">
+          <!-- Left Content -->
+          <div class="hidden w-full md:flex md:w-1/2 space-y-6 gap-8 relative">
+            <div>
+              <img class="top-5 -left-5 absolute" src="https://base-tailwind.preview.uideck.com/images/shape-05.svg" alt="img" />
+              <img class="mb-8" src="https://base-tailwind.preview.uideck.com/images/about-01.png" alt="img" />
+              <img src="https://base-tailwind.preview.uideck.com/images/about-02.png" alt="img" />
+            </div>
+            <div>
+              <img src="https://base-tailwind.preview.uideck.com/images/shape-06.svg" alt="img" />
+              <img class="mt-8 mb-5" src="https://base-tailwind.preview.uideck.com/images/about-03.png" alt="img" />
+              <img src="https://base-tailwind.preview.uideck.com/images/shape-07.svg" alt="img" />
+            </div>
+          </div>
+          <!-- Right Content -->
+          <div class="w-full md:w-1/2 relative">
+            <h4 class="text-lg font-semibold color-primary font-primary mb-3">Why Choose Us</h4>
+            <h2 class="text-5xl md:text-4xl font-semibold color-third font-primary leading-14 mb-5">
+              We Make Our customers <br />
+              happy by giving Best <br />
+              services.
+            </h2>
+            <p class="text-base color-secondary mb-8 max-w-md">
+              It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum.
+            </p>
+            <a href="https://www.youtube.com/watch?v=x0tLTo0gT1I" class="inline-flex items-center gap-3 group">
+              <span class="relative flex h-14 w-14 items-center justify-center">
+                <!-- Hiệu ứng nhấp nháy -->
+                <span class="absolute inline-flex h-full w-full rounded-full bg-blue-500 opacity-75 animate-ping"></span>
+
+                <!-- Nút chính -->
+                <span class="relative flex h-14 w-14 items-center justify-center rounded-full bg-blue-500 transition group-hover:bg-[#4e6bff] group-hover:text-white">
+                  <img src="https://base-tailwind.preview.uideck.com/images/icon-play.svg" alt="Play" class="h-6 w-6" />
+                </span>
+              </span>
+
+              <span class="text-base color-third">SEE HOW WE WORK</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- TEAM SECTION -->
+      <section class="relative py-20">
+        <!-- Shapes -->
+        <div class="absolute inset-0 overflow-hidden">
+          <img class="top-0 right-0 absolute w-full h-auto" src="https://base-tailwind.preview.uideck.com/images/shape-08.svg" alt="img" />
+          <img class="top-[50%] left-[10%] absolute" src="https://base-tailwind.preview.uideck.com/images/shape-09.svg" alt="img" />
+          <img class="top-[5%] left-[20%] absolute" src="https://base-tailwind.preview.uideck.com/images/shape-10.svg" alt="img" />
+          <img class="absolute animate-spin top-[15%] right-[15%] absolute" src="https://base-tailwind.preview.uideck.com/images/shape-11.svg" alt="img" />
+        </div>
+
+        <div class="container mx-auto relative z-10">
+          <!-- Title -->
+          <div class="text-center mb-16">
+            <h2 class="text-3xl leading-14 md:text-5xl font-semibold font-primary color-third">
+              Meet With Our Creative <br />
+              Dedicated Team
+            </h2>
+            <p class="mt-4 color-secondary max-w-2xl mx-auto">
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit. In convallis tortor eros. Donec vitae tortor lacus. Phasellus aliquam ante in maximus.
+            </p>
+          </div>
+
+          <!-- Team Cards -->
+          <div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-8">
+              <!-- Member 1 -->
+              <div class="text-center">
+                <img src="https://base-tailwind.preview.uideck.com/images/team-01.png" alt="Olivia Andrium" class="mx-auto rounded-lg shadow-lg" />
+                <h4 class="mt-6 mb-3 text-2xl font-primary color-third">Olivia Andrium</h4>
+                <p class="color-secondary">Product Manager</p>
+              </div>
+
+              <!-- Member 2 -->
+              <div class="text-center">
+                <img src="https://base-tailwind.preview.uideck.com/images/team-02.png" alt="Jemse Kemorun" class="mx-auto rounded-lg shadow-lg" />
+                <h4 class="mt-6 mb-3 text-2xl font-primary color-third">Jemse Kemorun</h4>
+                <p class="color-secondary">Product Designer</p>
+              </div>
+
+              <!-- Member 3 -->
+              <div class="text-center">
+                <img src="https://base-tailwind.preview.uideck.com/images/team-03.png" alt="Avi Pestarica" class="mx-auto rounded-lg shadow-lg" />
+                <h4 class="mt-6 mb-3 text-2xl font-primary color-third">Avi Pestarica</h4>
+                <p class="color-secondary">Web Designer</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SERVICES SECTION -->
+      <section class="py-20 bg-white">
+        <div class="container mx-auto text-center">
+          <!-- Title -->
+          <h2 class="text-3xl leading-14 md:text-5xl font-semibold font-primary color-third">
+            We Offer The Best Quality <br />
+            Service for You
+          </h2>
+          <p class="mt-4 color-secondary max-w-2xl mx-auto">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. In convallis tortor eros. Donec vitae tortor lacus. Phasellus aliquam ante in maximus.
+          </p>
+
+          <!-- Services Grid -->
+          <div class="mt-16 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 mx-auto max-w-7xl h-auto">
+            <!-- Item 1 -->
+            <div class="p-8 text-left rounded-2xl transition duration-300 hover:bg-white hover:shadow-xl">
+              <div class="flex text-left mb-4 color-primary text-4xl">
+                <i class="fas fa-chart-bar"></i>
+              </div>
+              <h4 class="text-2xl font-semibold font-primary color-third">Crafted for Startups</h4>
+              <p class="mt-2 color-secondary">Lorem ipsum dolor sit amet, consectetur adipiscing elit. In convallis tortor.</p>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="p-8 text-left rounded-2xl transition duration-300 hover:bg-white hover:shadow-xl">
+              <div class="flex text-left mb-4 color-primary text-4xl">
+                <i class="fas fa-layer-group"></i>
+              </div>
+              <h4 class="text-2xl font-semibold font-primary color-third">High-quality Design</h4>
+              <p class="mt-2 color-secondary">Lorem ipsum dolor sit amet, consectetur adipiscing elit. In convallis tortor.</p>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="p-8 text-left rounded-2xl transition duration-300 hover:bg-white hover:shadow-xl">
+              <div class="flex text-left mb-4 color-primary text-4xl">
+                <i class="fas fa-th-large"></i>
+              </div>
+              <h4 class="text-2xl font-semibold font-primary color-third">All Essential Sections</h4>
+              <p class="mt-2 color-secondary">Lorem ipsum dolor sit amet, consectetur adipiscing elit. In convallis tortor.</p>
+            </div>
+
+            <!-- Item 4 -->
+            <div class="p-8 text-left rounded-2xl transition duration-300 hover:bg-white hover:shadow-xl">
+              <div class="flex text-left mb-4 color-primary text-4xl">
+                <i class="fas fa-bolt"></i>
+              </div>
+              <h4 class="text-2xl font-semibold font-primary color-third">Speed Optimized</h4>
+              <p class="mt-2 color-secondary">Lorem ipsum dolor sit amet, consectetur adipiscing elit. In convallis tortor.</p>
+            </div>
+
+            <!-- Item 5 -->
+            <div class="p-8 text-left rounded-2xl transition duration-300 hover:bg-white hover:shadow-xl">
+              <div class="flex text-left mb-4 color-primary text-4xl">
+                <i class="fas fa-cubes"></i>
+              </div>
+              <h4 class="text-2xl font-semibold font-primary color-third">Fully Customizable</h4>
+              <p class="mt-2 color-secondary">Lorem ipsum dolor sit amet, consectetur adipiscing elit. In convallis tortor.</p>
+            </div>
+
+            <!-- Item 6 -->
+            <div class="p-8 text-left rounded-2xl transition duration-300 hover:bg-white hover:shadow-xl">
+              <div class="flex text-left mb-4 color-primary text-4xl">
+                <i class="fas fa-sync-alt"></i>
+              </div>
+              <h4 class="text-2xl font-semibold font-primary color-third">Regular Updates</h4>
+              <p class="mt-2 color-secondary">Lorem ipsum dolor sit amet, consectetur adipiscing elit. In convallis tortor.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRICING SECTION -->
+      <section class="relative py-20 bg-gray-50">
+        <!-- Shape -->
+        <div class="absolute inset-0 overflow-hidden">
+          <img class="top-0 right-0 absolute w-full h-auto" src="https://base-tailwind.preview.uideck.com/images/shape-08.svg" alt="img" />
+        </div>
+        <div class="max-w-6xl mx-auto px-6 text-center relative z-10">
+          <!-- Title -->
+          <h2 class="text-3xl leading-14 md:text-5xl font-semibold font-primary color-third">
+            We Offer Great Affordable <br />
+            Premium Prices.
+          </h2>
+          <p class="mt-4 color-secondary max-w-2xl mx-auto">
+            It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using.
+          </p>
+
+          <!-- Toggle -->
+          <div class="flex items-center justify-center mt-8 gap-4">
+            <span class="color-primary font-semibold">Bill Monthly</span>
+            <div class="relative w-14 h-7 bg-[#4e6bff] rounded-full flex items-center">
+              <span class="absolute w-6 h-6 bg-white rounded-full shadow-md translate-x-1"></span>
+            </div>
+            <span class="color-secondary">Bill Annually</span>
+          </div>
+
+          <!-- Pricing cards -->
+          <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Starter -->
+            <div class="bg-white rounded-2xl shadow-lg p-10 flex flex-col">
+              <h3 class="text-xl color-third mb-6">Starter</h3>
+              <p class="mt-6 text-4xl font-bold color-third">
+                $29
+                <span class="text-sm font-normal color-third">/month</span>
+              </p>
+              <p class="mb-8 color-secondary">No credit card required</p>
+              <button class="btn-pricing">Try for free</button>
+              <ul class="mt-8 color-secondary space-y-2 flex-1">
+                <li>400 GB Storage</li>
+                <li>Unlimited Photos & Videos</li>
+                <li>Exclusive Support</li>
+              </ul>
+              <p class="color-third">7-day free trial</p>
+            </div>
+
+            <!-- Growth Plan -->
+            <div class="bg-white rounded-2xl shadow-lg p-10 flex flex-col">
+              <h3 class="text-xl color-third mb-6">Growth Plan</h3>
+              <p class="mt-6 text-4xl font-bold color-third">
+                $59
+                <span class="text-sm font-normal color-third">/month</span>
+              </p>
+              <p class="mb-8 color-secondary">No credit card required</p>
+              <button class="btn-subpricing">Try for free</button>
+              <ul class="mt-8 color-secondary space-y-2 flex-1">
+                <li>400 GB Storage</li>
+                <li>Unlimited Photos & Videos</li>
+                <li>Exclusive Support</li>
+              </ul>
+              <p class="color-third">7-day free trial</p>
+            </div>
+
+            <!-- Business -->
+            <div class="bg-white rounded-2xl shadow-lg p-10 flex flex-col">
+              <h3 class="text-xl color-third mb-6">Business</h3>
+              <p class="mt-6 text-4xl font-bold color-third">
+                $139
+                <span class="text-sm font-normal color-third">/month</span>
+              </p>
+              <p class="mb-8 color-secondary">No credit card required</p>
+              <button class="btn-pricing">Try for free</button>
+              <ul class="m-8 color-secondary space-y-2 flex-1">
+                <li>400 GB Storage</li>
+                <li>Unlimited Photos & Videos</li>
+                <li>Exclusive Support</li>
+              </ul>
+              <p class="color-third">7-day free trial</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FIX -->
+
+      <!-- section we offer -->
+      <section class="py-20 max-w-7xl bg-[#FFFFFF] container mx-auto">
+        <div class="container mx-auto items-center text-center">
+          <h2 class="text-5xl text-[#181C31] font-semibold pb-8 leading-14">
+            We Offer Great Affordable <br />
+            Premium Prices.
+          </h2>
+          <p class="leading-6 color-secondary">
+            It is a long established fact that a reader will be distracted by the readable content <br />
+            of a page when looking at its layout. The point of using.
+          </p>
+        </div>
+        <div class="pt-[50px] py-8">
+          <div class="flex justify-center text-center items-center mb-10">
+            <ul id="tabs" class="flex gap-8 bg-white rounded-full shadow-xl px-4 py-2 max-w-3xl">
+              <li>
+                <button class="tab px-4 py-2 rounded-full text-slate-600">All</button>
+              </li>
+              <li>
+                <button class="tab px-4 py-2 rounded-full text-slate-600">Branding Strategy</button>
+              </li>
+              <li>
+                <button class="tab px-4 py-2 rounded-full text-slate-600">Digital Experiences</button>
+              </li>
+              <li>
+                <button class="tab px-4 py-2 rounded-full text-slate-600">Ecommerce</button>
+              </li>
+            </ul>
+          </div>
+          <div class="container mx-auto grid md:grid-cols-2 lg:grid-rows-2 lg:grid-cols-3 gap-5">
+            <div class="relative group overflow-hidden">
+              <img class="w-full h-full" src="https://base-tailwind.preview.uideck.com/images/project-01.png" alt="#" />
+              <div
+                class="absolute bottom-0 left-0 w-full h-full flex flex-col justify-center items-center bg-gray-500/50 rounded-xl opacity-0 translate-y-full group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500 ease-out leading-10"
+              >
+                <h2 class="text-2xl text-[#181C31] font-medium">Photo Retouching</h2>
+                <p class="opacity-75">Branded Ecommerce</p>
+
+                <a class="flex items-center text-center text-white p-5 rounded-[50%] bg-[#4E6BFF]" href=""><i class="fa-solid fa-chevron-right"></i></a>
+              </div>
+            </div>
+            <div class="relative group overflow-hidden">
+              <img class="w-full h-full" src="https://base-tailwind.preview.uideck.com/images/project-02.png" alt="#" />
+              <div
+                class="absolute bottom-0 left-0 w-full h-full flex flex-col justify-center items-center bg-gray-500/50 rounded-xl opacity-0 translate-y-full group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500 ease-out leading-10"
+              >
+                <h2 class="text-2xl text-[#181C31] font-medium">Photo Retouching</h2>
+                <p class="opacity-75">Branded Ecommerce</p>
+
+                <a class="flex items-center text-center text-white p-5 rounded-[50%] bg-[#4E6BFF]" href=""><i class="fa-solid fa-chevron-right"></i></a>
+              </div>
+            </div>
+            <div class="row-span-2 relative group overflow-hidden">
+              <img class="w-full h-full" src="https://base-tailwind.preview.uideck.com/images/project-04.png" alt="#" />
+              <div
+                class="absolute bottom-0 left-0 w-full h-full flex flex-col justify-center items-center bg-gray-500/50 rounded-xl opacity-0 translate-y-full group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500 ease-out leading-10"
+              >
+                <h2 class="text-2xl text-[#181C31] font-medium">Photo Retouching</h2>
+                <p class="opacity-75">Branded Ecommerce</p>
+
+                <a class="flex items-center text-center text-white p-5 rounded-[50%] bg-[#4E6BFF]" href=""><i class="fa-solid fa-chevron-right"></i></a>
+              </div>
+            </div>
+            <div class="col-span-2 relative group overflow-hidden">
+              <img class="w-full h-full" src="https://base-tailwind.preview.uideck.com/images/project-03.png" alt="#" />
+              <div
+                class="absolute bottom-0 left-0 w-full h-full flex flex-col justify-center items-center bg-gray-500/50 rounded-xl opacity-0 translate-y-full group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500 ease-out leading-10"
+              >
+                <h2 class="text-2xl text-[#181C31] font-medium">Photo Retouching</h2>
+                <p class="opacity-75">Branded Ecommerce</p>
+
+                <a class="flex items-center text-center text-white p-5 rounded-[50%] bg-[#4E6BFF]" href=""><i class="fa-solid fa-chevron-right"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- sectionc client -->
+      <section class="pb-30 container mx-auto">
+        <!-- tiêu đề  -->
+        <div class="container mx-auto items-center text-center">
+          <h2 class="text-5xl text-[#181C31] font-semibold pb-8">Client’s Testimonials</h2>
+          <p class="leading-6 color-secondary">
+            It is a long established fact that a reader will be distracted by the readable content <br />
+            of a page when looking at its layout. The point of using.
+          </p>
+        </div>
+        <!-- Slider container -->
+        <div class="swiper max-w-7xl mt-20">
+          <div class="swiper-wrapper">
+            <!-- Slide 1 -->
+            <div class="swiper-slide">
+              <div class="bg-white relative rounded-2xl shadow-xl overflow-hidden p-8 md:py-30 grid md:grid-cols-[300px,1fr] gap-8 items-center">
+                <img src="https://base-tailwind.preview.uideck.com/images/testimonial.png" alt="avatar" class="w-full h-[300px] object-cover rounded-xl" />
+
+                <div class="relative">
+                  <div>
+                    <img src="https://base-tailwind.preview.uideck.com/images/icon-quote.svg" alt="" />
+                  </div>
+                  <p class="text-2xl font-bold italic leading-relaxed text-slate-500 mt-[22px] mb-[40px]">
+                    Lorem ipsum dolor sit amet, consectetur adipisicing elit. Quas, itaque. Quibusdam fuga error dicta autem perspiciatis corrupti voluptatem esse sapiente. Nisi, quod.
+                  </p>
+                  <div class="mt-6">
+                    <div class="text-slate-900 font-semibold">Devid Smith</div>
+                    <div class="flex justify-between">
+                      <span class="color-secondary">Founder @democompany</span>
+                      <img src="https://base-tailwind.preview.uideck.com/images/brand-light-02.svg" alt="" />
+                    </div>
+                  </div>
+                </div>
+                <div class="absolute w-2 h-[50%] top-0 right-0 bg-blue-500"></div>
+                <div class="absolute w-2 h-[50%] bottom-0 right-0 bg-red-500"></div>
+              </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="swiper-slide">
+              <div class="bg-white relative rounded-2xl shadow-xl overflow-hidden p-8 md:py-30 grid md:grid-cols-[300px,1fr] gap-8 items-center">
+                <img src="https://base-tailwind.preview.uideck.com/images/testimonial.png" alt="avatar" class="w-full h-[300px] object-cover rounded-xl" />
+
+                <div class="relative">
+                  <div>
+                    <img src="https://base-tailwind.preview.uideck.com/images/icon-quote.svg" alt="" />
+                  </div>
+                  <p class="text-2xl font-bold italic leading-relaxed text-slate-500 mt-[22px] mb-[40px]">
+                    Lorem ipsum dolor sit amet, consectetur adipisicing elit. Quas, itaque. Quibusdam fuga error dicta autem perspiciatis corrupti voluptatem esse sapiente. Nisi, quod.
+                  </p>
+                  <div class="mt-6">
+                    <div class="text-slate-900 font-semibold">Devid Smith</div>
+                    <div class="flex justify-between">
+                      <span class="color-secondary">Founder @democompany</span>
+                      <img src="https://base-tailwind.preview.uideck.com/images/brand-light-02.svg" alt="" />
+                    </div>
+                  </div>
+                </div>
+                <div class="absolute w-2 h-[50%] top-0 right-0 bg-blue-500"></div>
+                <div class="absolute w-2 h-[50%] bottom-0 right-0 bg-red-500"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Navigation buttons -->
+          <div class="flex justify-center gap-6 mt-20">
+            <button
+              class="swiper-button-prev !static !w-12 !h-12 rounded-full border border-slate-300 text-slate-600 grid place-items-center hover:bg-slate-50 hover:border-slate-400 transition"
+            ></button>
+            <button
+              class="swiper-button-next !static !w-12 !h-12 rounded-full border border-slate-300 text-slate-600 grid place-items-center hover:bg-slate-50 hover:border-slate-400 transition"
+            ></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-5 bg-gray-100 relative">
+        <img class="absolute" src="https://base-tailwind.preview.uideck.com/images/shape-15.svg" alt="" />
+        <div class="container mx-auto max-w-6xl grid grid-cols-2 md:flex justify-between gap-10 py-[90px]">
+          <div class="text-center">
+            <h3 class="text-[50px] text-black mb-2 font-extrabold">785</h3>
+            <p class="mt-5 font-semibold text-[19px] color-secondary">Global Brands</p>
+          </div>
+          <div class="text-center">
+            <h3 class="text-[50px] text-black mb-2 font-extrabold">533</h3>
+            <p class="mt-5 font-semibold text-[19px] color-secondary">Happy Clients</p>
+          </div>
+          <div class="text-center">
+            <h3 class="text-[50px] text-black mb-2 font-extrabold">865</h3>
+            <p class="mt-5 font-semibold text-[19px] color-secondary">Winning Award</p>
+          </div>
+          <div class="text-center">
+            <h3 class="text-[50px] text-black mb-2 font-extrabold">346</h3>
+            <p class="mt-5 font-semibold text-[19px] color-secondary">Happy Clients</p>
+          </div>
+        </div>
+        <img class="absolute top-2 left-185" src="https://base-tailwind.preview.uideck.com/images/shape-14.svg" alt="" />
+        <img class="absolute bottom-10 left-30 animate-spin" src="https://base-tailwind.preview.uideck.com/images/shape-11.svg" alt="" />
+        <img class="absolute w-[84px] h-[42px] top-[6%] right-[2%] text-lg transition rotate-45" src="https://base-tailwind.preview.uideck.com/images/shape-07.svg" alt="" />
+      </section>
+      <!-- section trusted -->
+      <section class="text-center pt-30 container mx-auto">
+        <h2 class="text-5xl text-[#181C31] font-semibold pb-8">Trusted by Global Brands</h2>
+        <p class="color-secondary">
+          It is a long established fact that a reader will be distracted by the readable content <br />
+          of a page when looking at its layout. The point of using.
+        </p>
+        <div class="container mx-auto text-center grid grid-cols-3 md:flex max-w-5xl gap-20 mt-[60px] px-8 pb-[90px] border-b-1 border-gray-500">
+          <a href="">
+            <img src="https://base-tailwind.preview.uideck.com/images/brand-light-01.svg" alt="" />
+          </a>
+          <a class="opacity-70 hover:opacity-100" href=""><img src="https://base-tailwind.preview.uideck.com/images/brand-light-02.svg" alt="" /> </a>
+          <a class="opacity-70 hover:opacity-100" href=""><img src="https://base-tailwind.preview.uideck.com/images/brand-light-03.svg" alt="" /> </a>
+          <a class="opacity-70 hover:opacity-100" href=""><img src="https://base-tailwind.preview.uideck.com/images/brand-light-04.svg" alt="" /> </a>
+          <a class="opacity-70 hover:opacity-100" href=""> <img src="https://base-tailwind.preview.uideck.com/images/brand-light-05.svg" alt="" /></a>
+          <a class="opacity-70 hover:opacity-100" href=""><img src="https://base-tailwind.preview.uideck.com/images/brand-light-06.svg" alt="" /> </a>
+        </div>
+
+        <hr class="border-slate-200" />
+      </section>
+
+      <!-- section latest -->
+      <section class="py-30 text-center container mx-auto">
+        <div>
+          <h2 class="text-5xl text-[#181C31] font-bold color-secondary pb-8">Latest Blogs & News</h2>
+          <p class="text-[16px] color-secondary">
+            It is a long established fact that a reader will be distracted by the readable <br />
+            content of a page when looking at its layout. The point of using.
+          </p>
+        </div>
+
+        <div class="container mx-auto lg:flex justify-between max-w-6xl gap-8 text-center pt-20">
+          <div class="bg-white shadow rounded-xl">
+            <div class="relative group overflow-hidden">
+              <img src="https://base-tailwind.preview.uideck.com/images/blog-01.png" alt="" />
+              <div
+                class="absolute bottom-0 left-0 w-full h-full flex justify-center items-center bg-gray-500/80 rounded-xl opacity-0 translate-y-full group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500 ease-out"
+              >
+                <button class="absolute p-3 bg-[#4E6BFF] rounded-xl text-white hover:bg-[#F36A8D]">Read More</button>
+              </div>
+            </div>
+
+            <div class="p-[30px]">
+              <div class="flex gap-5 py-5">
+                <div class="flex gap-1">
+                  <img src="https://base-tailwind.preview.uideck.com/images/icon-man.svg" alt="" />
+                  <p class="opacity-75">Musharof Chy</p>
+                </div>
+                <div class="flex gap-1">
+                  <img src="https://base-tailwind.preview.uideck.com/images/icon-calender.svg" alt="" />
+                  <p class="opacity-75">25 Dec, 2025</p>
+                </div>
+              </div>
+
+              <p class="text-xl text-[#181C31] font-bold text-left hover:text-[#4E6BFF] transition-all duration-500 ease-out">
+                Free advertising for your <br />
+                online business
+              </p>
+            </div>
+          </div>
+          <div class="bg-white shadow rounded-xl">
+            <div class="relative group overflow-hidden">
+              <img src="https://base-tailwind.preview.uideck.com/images/blog-02.png" alt="" />
+              <div
+                class="absolute bottom-0 left-0 w-full h-full flex justify-center items-center bg-gray-500/80 rounded-xl opacity-0 translate-y-full group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500 ease-out"
+              >
+                <button class="absolute p-3 bg-[#4E6BFF] rounded-xl text-white hover:bg-[#F36A8D]">Read More</button>
+              </div>
+            </div>
+
+            <div class="p-[30px]">
+              <div class="flex gap-5 py-5">
+                <div class="flex gap-1">
+                  <img src="https://base-tailwind.preview.uideck.com/images/icon-man.svg" alt="" />
+                  <p class="opacity-75">Musharof Chy</p>
+                </div>
+                <div class="flex gap-1">
+                  <img src="https://base-tailwind.preview.uideck.com/images/icon-calender.svg" alt="" />
+                  <p class="opacity-75">25 Dec, 2025</p>
+                </div>
+              </div>
+
+              <p class="text-xl text-[#181C31] font-bold text-left hover:text-[#4E6BFF] transition-all duration-500 ease-out">
+                9 simple ways to improve <br />
+                your design skills
+              </p>
+            </div>
+          </div>
+          <div class="bg-white shadow rounded-xl">
+            <div class="relative group overflow-hidden">
+              <img src="https://base-tailwind.preview.uideck.com/images/blog-03.png" alt="" />
+              <div
+                class="absolute bottom-0 left-0 w-full h-full flex justify-center items-center bg-gray-500/80 rounded-xl opacity-0 translate-y-full group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500 ease-out"
+              >
+                <button class="absolute p-3 bg-[#4E6BFF] rounded-xl text-white hover:bg-[#F36A8D]">Read More</button>
+              </div>
+            </div>
+
+            <div class="p-[30px]">
+              <div class="flex gap-5 py-5">
+                <div class="flex gap-1">
+                  <img src="https://base-tailwind.preview.uideck.com/images/icon-man.svg" alt="" />
+                  <p class="opacity-75">Musharof Chy</p>
+                </div>
+                <div class="flex gap-1">
+                  <img src="https://base-tailwind.preview.uideck.com/images/icon-calender.svg" alt="" />
+                  <p class="opacity-75">25 Dec, 2025</p>
+                </div>
+              </div>
+
+              <p class="text-xl text-[#181C31] font-bold text-left hover:text-[#4E6BFF] transition-all duration-500 ease-out">
+                Tips to quickly improve your <br />
+                coding speed.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT SECTION -->
+      <section class="relative py-20 bg-gray-50">
+        <div class="absolute inset-0 overflow-hidden">
+          <img src="https://base-tailwind.preview.uideck.com/images/shape-03.svg" alt="img" class="right-[20%] top-[25%] absolute" />
+          <img src="https://base-tailwind.preview.uideck.com/images/shape-07.svg" alt="img" class="w-[100px] right-[12%] bottom-[8%] absolute" />
+          <img class="top-0 right-0 absolute w-full h-auto" src="https://base-tailwind.preview.uideck.com/images/shape-08.svg" alt="img" />
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-4 text-center">
+          <img src="https://base-tailwind.preview.uideck.com/images/shape-06.svg" alt="img" class="absolute" />
+          <h2 class="text-3xl leading-14 md:text-5xl font-semibold font-primary color-third mb-4">Let’s Stay Connected</h2>
+          <p class="mt-4 color-secondary max-w-2xl mx-auto">
+            It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using.
+          </p>
+        </div>
+
+        <!-- responsive grid -->
+        <div class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8 mx-auto max-w-6xl px-4">
+          <!-- left -->
+          <div class="md:col-span-1 relative bg-white p-6 rounded-xl shadow w-full">
+            <img src="https://base-tailwind.preview.uideck.com/images/shape-03.svg" alt="img" class="w-[30px] right-[20px] top-[20px] absolute" />
+            <img src="https://base-tailwind.preview.uideck.com/images/shape-06.svg" alt="img" class="w-[30px] right-[20px] bottom-[20px] absolute" />
+
+            <div class="mt-5">
+              <h3 class="text-lg text-black">Email Address</h3>
+              <p class="mt-1 text-sm">
+                <a href="#" class="color-primary-hover">support@startup.com</a>
+              </p>
+            </div>
+
+            <div class="mt-7">
+              <h3 class="text-lg text-black">Office Location</h3>
+              <p class="mt-1 text-sm color-secondary">76/A, Green valle, Califonia USA.</p>
+            </div>
+
+            <div class="mt-7">
+              <h3 class="text-lg text-black">Phone Number</h3>
+              <p class="mt-1 text-sm">
+                <a href="#" class="color-primary-hover">+009 8754 3433 223</a>
+              </p>
+            </div>
+
+            <div class="mt-7">
+              <h3 class="text-lg text-black">Skype Email</h3>
+              <p class="mt-1 text-sm">
+                <a href="#" class="color-primary-hover">example@yourmail.com</a>
+              </p>
+            </div>
+
+            <hr class="mt-7 border-slate-200" />
+
+            <div class="mt-7">
+              <h3 class="text-lg text-black">Social Media</h3>
+              <ul class="mt-7 flex gap-5 text-slate-500">
+                <li class="w-7 h-7 flex items-center justify-center rounded-full bg-white text-gray-500 transition-colors duration-300 hover:bg-blue-500 hover:text-white">
+                  <i class="fa-brands fa-facebook-f"></i>
+                </li>
+                <li class="w-7 h-7 flex items-center justify-center rounded-full bg-white text-gray-500 transition-colors duration-300 hover:bg-blue-500 hover:text-white">
+                  <i class="fa-brands fa-twitter"></i>
+                </li>
+                <li class="w-7 h-7 flex items-center justify-center rounded-full bg-white text-gray-500 transition-colors duration-300 hover:bg-blue-500 hover:text-white">
+                  <i class="fa-brands fa-linkedin-in"></i>
+                </li>
+                <li class="w-7 h-7 flex items-center justify-center rounded-full bg-white text-gray-500 transition-colors duration-300 hover:bg-blue-500 hover:text-white">
+                  <i class="fa-brands fa-behance"></i>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- right -->
+          <div class="md:col-span-2 relative bg-white p-6 rounded-xl shadow w-full">
+            <form action="https://formbold.com/s/unique_form_id" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div>
+                <label for="fullname">Full name</label>
+                <input type="text" name="fullname" id="fullname" placeholder="Devid Wonder" class="mt-2 p-4 rounded-lg border w-full" />
+              </div>
+
+              <div>
+                <label for="email">Email address</label>
+                <input type="text" name="email" id="email" placeholder="example@gmail.com" class="mt-2 p-4 rounded-lg border w-full" />
+              </div>
+
+              <div>
+                <label for="phone">Phone number</label>
+                <input type="text" name="phone" id="phone" placeholder="+009 3342 3432" class="mt-2 p-4 rounded-lg border w-full" />
+              </div>
+
+              <div>
+                <label for="subject">Subject</label>
+                <input type="text" name="subject" id="subject" placeholder="Type your subject" class="mt-2 p-4 rounded-lg border w-full" />
+              </div>
+
+              <div class="md:col-span-2">
+                <label for="message">Message</label>
+                <textarea id="message" placeholder="Message" class="mt-2 p-4 border rounded-lg w-full h-28"></textarea>
+              </div>
+
+              <div class="md:col-span-2 text-center">
+                <button class="relative btn-primary transition-shadow duration-300 hover:shadow-xl">Send Message</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- CALL TO ACTION -->
+      <section class="relative py-20 bg-[#4E6BFF] font-primary">
+        <img src="https://base-tailwind.preview.uideck.com/images/shape-16.svg" alt="img" class="right-0 bottom-0 absolute" />
+        <div class="mx-auto max-w-6xl px-4 grid grid-cols-1 md:grid-cols-2 gap-8 items-center text-center md:text-left">
+          <!-- left -->
+          <div class="text-white">
+            <h2 class="text-3xl md:text-5xl font-primary font-bold">Join with 5000+ Startups Growing with Base.</h2>
+            <p class="mt-5">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc quis nibh lorem. Duis sed odio lorem. In a efficitur leo. Ut venenatis rhoncus.</p>
+          </div>
+          <!-- right -->
+          <div class="relative md:text-right">
+            <button class="text-black px-7 py-3 rounded-full font-medium bg-white hover:shadow-xl">Get Started Now</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-t font-primary">
+      <!-- footer top -->
+      <div class="max-w-7xl mx-auto px-6 py-16">
+        <div class="flex flex-col md:flex-row justify-between gap-10 md:gap-16">
+          <!-- Col 1: Logo + Social -->
+          <div class="w-full md:w-2/6">
+            <a href="index.html" class="inline-block">
+              <img src="https://base-tailwind.preview.uideck.com/images/logo-light.svg" alt="logo" class="h-8" />
+            </a>
+            <p class="mt-5 color-secondary">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+            <ul class="mt-7 flex gap-5 text-xl">
+              <li class="text-gray-400 hover:text-blue-500">
+                <i class="fa-brands fa-facebook-f"></i>
+              </li>
+              <li class="text-gray-400 hover:text-blue-500">
+                <i class="fa-brands fa-twitter"></i>
+              </li>
+              <li class="text-gray-400 hover:text-blue-500">
+                <i class="fa-brands fa-linkedin-in"></i>
+              </li>
+              <li class="text-gray-400 hover:text-blue-500">
+                <i class="fa-brands fa-behance"></i>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Col 2: Quick Links -->
+          <div class="w-full md:w-1/6">
+            <h4 class="text-2xl font-primary color-third">Quick Links</h4>
+            <ul class="mt-7">
+              <li class="mt-5 color-secondary hover:text-blue-500">
+                <a href="#">Home</a>
+              </li>
+              <li class="mt-5 color-secondary hover:text-blue-500">
+                <a href="#">Product</a>
+              </li>
+              <li class="mt-5 color-secondary hover:text-blue-500 flex items-center">
+                <a href="#">Careers</a>
+                <span class="ml-2 text-white text-xs px-3 py-1 rounded-full font-medium bg-[#20CA66]">Hiring</span>
+              </li>
+              <li class="mt-5 color-secondary hover:text-blue-500">
+                <a href="#">Pricing</a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Col 3: Services -->
+          <div class="w-full md:w-1/6">
+            <h4 class="text-2xl font-primary color-third">Services</h4>
+            <ul class="mt-7">
+              <li class="mt-5 color-secondary hover:text-blue-500">
+                <a href="#">Web Development</a>
+              </li>
+              <li class="mt-5 color-secondary hover:text-blue-500">
+                <a href="#">Graphics Design</a>
+              </li>
+              <li class="mt-5 color-secondary hover:text-blue-500">
+                <a href="#">Digital Marketing</a>
+              </li>
+              <li class="mt-5 color-secondary hover:text-blue-500">
+                <a href="#">Ui/Ux Design</a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Col 4: Support -->
+          <div class="w-full md:w-1/6">
+            <h4 class="text-2xl font-primary color-third">Support</h4>
+            <ul class="mt-7">
+              <li class="mt-5 color-secondary hover:text-blue-500">
+                <a href="#">Company</a>
+              </li>
+              <li class="mt-5 color-secondary hover:text-blue-500">
+                <a href="#">Press media</a>
+              </li>
+              <li class="mt-5 color-secondary hover:text-blue-500">
+                <a href="#">Our Blog</a>
+              </li>
+              <li class="mt-5 color-secondary hover:text-blue-500">
+                <a href="#">Contact Us</a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Col 5: Newsletter -->
+          <div class="w-full sm:w-1/2 md:w-1/6">
+            <h4 class="text-2xl font-primary color-third">Newsletter</h4>
+            <p class="mt-7 color-secondary hover:text-blue-500">Subscribe to receive future updates</p>
+            <form class="mt-5 relative flex items-center rounded-full border-2 border-gray-300 focus-within:border-blue-500 transition w-full max-w-[280px] sm:max-w-[300px] md:max-w-[240px]">
+              <input type="text" placeholder="Email address" class="pl-[20px] pr-[50px] py-[12px] bg-transparent outline-none flex-1" />
+              <button type="submit" class="absolute right-4 text-gray-500 hover:text-blue-500">
+                <i class="fa-solid fa-paper-plane"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer bottom -->
+      <div class="border-t mt-10 py-6 max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center color-secondary">
+        <!-- Left menu -->
+        <div class="flex space-x-6 mb-4 md:mb-0">
+          <a href="#" class="hover:text-blue-500">English</a>
+          <a href="#" class="hover:text-blue-500">Privacy Policy</a>
+          <a href="#" class="hover:text-blue-500">Support</a>
+        </div>
+        <!-- Right copyright -->
+        <div>© 2025 Base. All rights reserved</div>
+      </div>
+    </footer>
+
+    <a class="fixed inline-block w-[50px] h-[50px] flex justify-center items-center bg-blue-500 text-white rounded-[10px] right-[30px] bottom-[30px]" href="#top">
+      <i class="fa-solid fa-chevron-up"></i>
+    </a>
+  </body>
+
+  <script>
+    const tabs = document.querySelectorAll("#tabs .tab");
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        tabs.forEach((t) => t.classList.remove("bg-blue-500", "text-white"));
+        tab.classList.add("bg-blue-500", "text-white");
+      });
+    });
+  </script>
+  <!-- Swiper JS -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script>
+    const swiper = new Swiper(".swiper", {
+      loop: true,
+      navigation: {
+        nextEl: ".swiper-button-next",
+        prevEl: ".swiper-button-prev",
+      },
+    });
+  </script>
+</html>
